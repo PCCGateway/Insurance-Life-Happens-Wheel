@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take the Next Step: Insurance Life Happens Wheel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">TAKE THE NEXT STEP</div>
+    <h1>Insurance: Life Happens Wheel</h1>
+    <p class="lead">Spin the wheel. Get a real-world event. Then see how the same crisis could affect you if you are insured, uninsured, or underinsured.</p>
+    <div class="bigq"><strong>Big Question:</strong> How much financial risk am I taking when I choose my insurance coverage?</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="note">
+      <strong>Important classroom assumption:</strong> These outcomes are simplified simulations. Real insurance claims depend on policy language, exclusions, limits, deductibles, fault, location, insurer, and other facts. Unpaid debt does <strong>not</strong> automatically cause wage garnishment; ordinary consumer creditors generally need to sue and obtain a judgment first, and federal/state limits apply.
+    </div>
+
+    <div class="student-row">
+      <label>Your name<input id="studentName" type="text" placeholder="First and last name"></label>
+      <label>Monthly take-home income<input id="monthlyIncome" type="number" value="3200" min="500"></label>
+    </div>
+
+    <div class="wheel-layout">
+      <div class="wheel-side">
+        <div class="pointer">▼</div>
+        <canvas id="wheel" width="520" height="520" aria-label="Insurance scenario spinning wheel"></canvas>
+        <button id="spinBtn" class="primary spin-btn">SPIN THE WHEEL</button>
+      </div>
+
+      <div class="event-side">
+        <div id="emptyState" class="empty-state">
+          <div class="dice">🎲</div>
+          <h2>Your event will appear here.</h2>
+          <p>Each spin randomly assigns a scenario and an insurance status.</p>
+        </div>
+
+        <div id="eventCard" class="event-card hidden">
+          <div id="eventType" class="event-type"></div>
+          <h2 id="eventTitle"></h2>
+          <p id="eventText"></p>
+
+          <div class="status-card">
+            <span>YOUR INSURANCE STATUS</span>
+            <strong id="insuranceStatus"></strong>
+          </div>
+
+          <div class="metric-grid">
+            <div><span>Total event cost</span><strong id="eventCost"></strong></div>
+            <div><span>Your modeled cost</span><strong id="yourCost"></strong></div>
+          </div>
+
+          <div id="outcomeText" class="outcome-text"></div>
+
+          <div id="garnishmentBox" class="garnishment hidden">
+            <h3>Debt Collection Consequence — Classroom Scenario</h3>
+            <p>This simulation assumes the unpaid balance eventually goes to collections, the creditor sues, obtains a court judgment, and a court permits a <strong>10% wage garnishment</strong> for classroom purposes.</p>
+            <div class="metric-grid">
+              <div><span>10% of monthly take-home income</span><strong id="garnishMonthly"></strong></div>
+              <div><span>Estimated months to repay*</span><strong id="garnishMonths"></strong></div>
+            </div>
+            <small>*Simplified calculation with no interest, fees, legal costs, or changing income. Actual garnishment laws and limits vary.</small>
+          </div>
+
+          <label>What would this event do to your budget?
+            <textarea id="budgetReflection" rows="4"></textarea>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparisonPanel" class="panel hidden">
+    <h2>Compare All Three Outcomes</h2>
+    <p>The exact same event can create very different financial outcomes depending on your coverage.</p>
+
+    <div class="three-outcomes">
+      <article class="insured">
+        <div class="outcome-label">INSURED</div>
+        <h3 id="insuredAmount"></h3>
+        <p id="insuredDesc"></p>
+      </article>
+      <article class="underinsured">
+        <div class="outcome-label">UNDERINSURED</div>
+        <h3 id="underAmount"></h3>
+        <p id="underDesc"></p>
+      </article>
+      <article class="uninsured">
+        <div class="outcome-label">UNINSURED</div>
+        <h3 id="uninsuredAmount"></h3>
+        <p id="uninsuredDesc"></p>
+      </article>
+    </div>
+
+    <div class="lesson-box">
+      <h3>What does underinsured mean?</h3>
+      <p>You have insurance, but your limits, benefit amount, exclusions, or other policy terms do not fully protect you from the loss. Insurance reduces risk—it does not guarantee that every expense will disappear.</p>
+    </div>
+
+    <label>Which outcome surprised you most and why?
+      <textarea id="comparisonReflection" rows="4"></textarea>
+    </label>
+  </section>
+
+  <section id="completionPanel" class="panel hidden">
+    <button id="completeBtn" class="primary">Complete This Event</button>
+    <div id="completionCard" class="completion-card hidden">
+      <div class="check">✓</div>
+      <div class="completion-kicker">EVENT COMPLETE</div>
+      <h2>Insurance Scenario Completed</h2>
+      <p id="completionName"></p>
+      <p id="completionEvent"></p>
+      <div class="button-row">
+        <button id="spinAgainBtn" class="secondary">Spin Again</button>
+        <button id="printBtn" class="secondary">Print / Save as PDF</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Take the Next Step • Insurance, Risk & Financial Consequences</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
